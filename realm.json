@@ -1,0 +1,103 @@
+{
+  "realm": "deal-meadow",
+  "enabled": true,
+  "registrationAllowed": false,
+  "sslRequired": "none",
+  "clients": [
+    {
+      "clientId": "deal-meadow",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "local-only-client-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:3100/api/auth/callback/keycloak",
+        "http://127.0.0.1:3100/api/auth/callback/keycloak"
+      ],
+      "webOrigins": [
+        "http://localhost:3100",
+        "http://127.0.0.1:3100"
+      ],
+      "protocolMappers": [
+        {
+          "name": "api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "deal-meadow",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "demo-admin",
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Admin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-local",
+          "temporary": false
+        }
+      ],
+      "email": "admin@example.com"
+    },
+    {
+      "id": "demo-seller",
+      "username": "seller",
+      "enabled": true,
+      "firstName": "Demo",
+      "lastName": "Seller",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-local",
+          "temporary": false
+        }
+      ],
+      "email": "seller@example.com",
+      "emailVerified": true
+    },
+    {
+      "id": "demo-viewer",
+      "username": "viewer",
+      "enabled": true,
+      "firstName": "Demo",
+      "lastName": "Viewer",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-local",
+          "temporary": false
+        }
+      ],
+      "email": "viewer@example.com",
+      "emailVerified": true
+    },
+    {
+      "id": "demo-other",
+      "username": "other",
+      "enabled": true,
+      "firstName": "Other",
+      "lastName": "Workspace",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo-local",
+          "temporary": false
+        }
+      ],
+      "email": "other@example.com",
+      "emailVerified": true
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+enum Role {
+  admin
+  seller
+  viewer
+}
+enum Stage {
+  New
+  Contacted
+  Proposal
+  Won
+  Lost
+}
+model Organization {
+  id String @id @default(uuid()) @db.Uuid
+  name String
+  quoteCounter Int @default(0)
+  memberships Membership[]
+  companies Company[]
+  contacts Contact[]
+  deals Deal[]
+  tasks Task[]
+  quotes Quote[]
+  activities Activity[]
+  auditEvents AuditEvent[]
+  leads Lead[]
+  products Product[]
+  automationRules AutomationRule[]
+  automationRuns AutomationRun[]
+  goals SalesGoal[]
+}
+model Membership {
+  orgId String @db.Uuid
+  subject String
+  role Role
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  @@id([orgId, subject])
+  @@index([subject])
+}
+model Company {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  name String
+  website String?
+  location String?
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  contacts Contact[]
+  deals Deal[]
+  quotes Quote[]
+  leads Lead[]
+  activities Activity[]
+  @@id([orgId,id])
+  @@unique([orgId,name])
+}
+model Contact {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  companyId String @db.Uuid
+  name String
+  email String
+  phone String?
+  jobTitle String?
+  location String?
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [orgId, companyId], references: [orgId,id])
+  leads Lead[]
+  activities Activity[]
+  @@id([orgId,id])
+  @@index([orgId,name])
+}
+model Deal {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  companyId String @db.Uuid
+  name String
+  value Decimal @db.Decimal(14,2)
+  currency String @default("USD") @db.VarChar(3)
+  stage Stage @default(New)
+  createdAt DateTime @default(now())
+  closedAt DateTime?
+  probability Int?
+  expectedClose DateTime?
+  ownerSubject String?
+  lossReason String?
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [orgId,companyId], references: [orgId,id])
+  activities Activity[]
+  quotes Quote[]
+  leads Lead[]
+  tasks Task[]
+  @@id([orgId,id])
+  @@index([orgId,stage])
+}
+model Activity {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  dealId String? @db.Uuid
+  companyId String? @db.Uuid
+  contactId String? @db.Uuid
+  kind String @default("Note")
+  text String
+  createdAt DateTime @default(now())
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  deal Deal? @relation(fields: [orgId,dealId], references: [orgId,id])
+  company Company? @relation(fields: [orgId,companyId], references: [orgId,id])
+  contact Contact? @relation(fields: [orgId,contactId], references: [orgId,id])
+  @@id([orgId,id])
+}
+model Task {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  title String
+  due DateTime?
+  done Boolean @default(false)
+  kind String @default("FollowUp")
+  priority String @default("Normal")
+  recurrence String @default("None")
+  recurrenceSpawned Boolean @default(false)
+  ownerSubject String?
+  dealId String? @db.Uuid
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  deal Deal? @relation(fields: [orgId,dealId], references: [orgId,id])
+  @@id([orgId,id])
+}
+model Quote {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  companyId String @db.Uuid
+  dealId String? @db.Uuid
+  title String
+  currency String @default("USD") @db.VarChar(3)
+  quoteNumber Int?
+  status String @default("Draft")
+  validUntil DateTime?
+  terms String? @db.Text
+  discountPercent Decimal @default(0) @db.Decimal(5,2)
+  taxPercent Decimal @default(0) @db.Decimal(5,2)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [orgId,companyId], references: [orgId,id])
+  deal Deal? @relation(fields: [orgId,dealId], references: [orgId,id])
+  lines QuoteLine[]
+  @@id([orgId,id])
+  @@unique([orgId,quoteNumber])
+}
+model QuoteLine {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  quoteId String @db.Uuid
+  description String
+  quantity Decimal @db.Decimal(12,2)
+  unitPrice Decimal @db.Decimal(14,2)
+  quote Quote @relation(fields: [orgId,quoteId], references: [orgId,id], onDelete: Cascade)
+  @@id([orgId,id])
+}
+model AuditEvent {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  subject String
+  action String
+  entityId String?
+  createdAt DateTime @default(now())
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  @@id([orgId,id])
+  @@index([orgId,createdAt])
+}
+
+// Additional CRM records remain scoped to the authenticated organization.
+model Lead {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  companyId String @db.Uuid
+  contactId String? @db.Uuid
+  convertedDealId String? @db.Uuid
+  name String
+  contactName String?
+  email String?
+  source String?
+  status String @default("New")
+  score Int @default(0)
+  value Decimal @default(0) @db.Decimal(14,2)
+  ownerSubject String?
+  lastContactAt DateTime?
+  createdAt DateTime @default(now())
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [orgId,companyId], references: [orgId,id])
+  contact Contact? @relation(fields: [orgId,contactId], references: [orgId,id])
+  convertedDeal Deal? @relation(fields: [orgId,convertedDealId], references: [orgId,id])
+  @@id([orgId,id])
+  @@index([orgId,status])
+}
+model Product {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  name String
+  kind String @default("Service")
+  price Decimal @default(0) @db.Decimal(14,2)
+  recurrence String @default("Once")
+  active Boolean @default(true)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  @@id([orgId,id])
+  @@unique([orgId,name])
+}
+model AutomationRule {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  name String
+  triggerStage Stage
+  taskTitle String
+  dueDays Int @default(0)
+  enabled Boolean @default(true)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  runs AutomationRun[]
+  @@id([orgId,id])
+}
+model AutomationRun {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  ruleId String @db.Uuid
+  dealId String @db.Uuid
+  taskId String @db.Uuid
+  stage Stage
+  createdAt DateTime @default(now())
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  rule AutomationRule @relation(fields: [orgId,ruleId], references: [orgId,id], onDelete: Cascade)
+  @@id([orgId,id])
+  @@index([orgId,createdAt])
+}
+model SalesGoal {
+  id String @default(uuid()) @db.Uuid
+  orgId String @db.Uuid
+  month String @db.VarChar(7)
+  target Decimal @db.Decimal(14,2)
+  organization Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  @@id([orgId,id])
+  @@unique([orgId,month])
+}

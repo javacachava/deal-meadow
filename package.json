@@ -1,0 +1,77 @@
+{
+  "name": "deal-meadow-app",
+  "version": "0.1.0",
+  "description": "CRM de ventas con espacios por organización: interfaz Next.js con Auth.js y BFF, API NestJS con Prisma y PostgreSQL, identidad OIDC con Keycloak local, roles, cotizaciones con PDF, automatizaciones y reportes.",
+  "homepage": "https://oliverascencio.com/demos/deal-meadow/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/javacachava/deal-meadow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/javacachava/deal-meadow/issues"
+  },
+  "author": "Oliver Ascencio",
+  "license": "UNLICENSED",
+  "keywords": [
+    "crm",
+    "nextjs",
+    "nestjs",
+    "prisma",
+    "postgresql",
+    "oidc",
+    "keycloak",
+    "authjs",
+    "multi-tenant",
+    "rbac",
+    "typescript",
+    "zod",
+    "playwright",
+    "prototype",
+    "portfolio"
+  ],
+  "private": true,
+  "scripts": {
+    "build": "next build && tsc -p tsconfig.server.json",
+    "dev": "next dev --hostname 127.0.0.1 --port 3100",
+    "api": "tsx watch --tsconfig tsconfig.server.json server/main.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.server.json",
+    "test": "tsx tests/integration.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@prisma/client": "^6.19.0",
+    "csv-parse": "7.0.3",
+    "dotenv": "^18.0.10",
+    "jose": "^5.10.0",
+    "next": "^15.5.0",
+    "next-auth": "5.0.0-beta.32",
+    "pdfkit": "^0.17.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "^22.0.0",
+    "@types/pdfkit": "^0.17.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "prisma": "^6.19.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.34"
+    },
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.0",
+      "effect": "3.22.1"
+    }
+  }
+}

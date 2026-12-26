@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: deal_meadow
+      POSTGRES_PASSWORD: deal_meadow_local
+      POSTGRES_DB: deal_meadow
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["deal_meadow_data:/var/lib/postgresql"]
+  identity:
+    image: quay.io/keycloak/keycloak:26.4
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: local-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: local-admin-only
+      KC_HTTP_HOST: 0.0.0.0
+    ports: ["127.0.0.1:8181:8080"]
+    volumes: ["./realm.json:/opt/keycloak/data/import/realm.json:ro"]
+volumes:
+  deal_meadow_data:
