@@ -134,6 +134,6 @@ docs/                 Arquitectura, hoja de ruta, ADR, especificación, QA, dise
 
 ## Licencia y créditos
 
-El código no tiene licencia de reutilización por ahora; se publica para su revisión. Manrope e Inter se distribuyen con licencia SIL OFL (textos en `public/assets`); Next.js, React, NestJS, Prisma y el resto de dependencias, bajo licencias de código abierto de cada proyecto.
+El código y los textos propios se publican bajo licencia MIT (véase [LICENSE](LICENSE)). Manrope e Inter se distribuyen con licencia SIL OFL (textos en `public/assets`); Next.js, React, NestJS, Prisma y el resto de dependencias, bajo licencias de código abierto de cada proyecto.
 
 Autoría: Oliver Ascencio · [oliverascencio.com](https://oliverascencio.com)

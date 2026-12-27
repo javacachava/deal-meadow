@@ -107,7 +107,7 @@ Interfaz, servidor intermedio, API, base de datos con aislamiento por organizaci
 | ¿Cómo se invita a un miembro nuevo: por sujeto OIDC, por correo o por enlace? | Propietario | Hoy el alta exige conocer el `sub`; el correo transaccional hoy queda fuera de alcance |
 | ¿Cuánto tiempo se conservan la auditoría y los registros borrados? | Propietario, con asesoría legal | Define la retención de la fase 4 |
 | ¿Se necesita más de una moneda por organización? | Propietario | Hoy cada documento declara una moneda y no hay conversión |
-| ¿Qué licencia tendrá el código? | Propietario | Hoy no tiene licencia de reutilización |
+| ¿Qué licencia tendrá el código? | Propietario | Resuelto el 27 de diciembre de 2026: licencia MIT (archivo `LICENSE`) |
 
 ## Fuera de alcance
 
